@@ -30,6 +30,20 @@ http://localhost:3000/legacy → webpack dev server (via proxy)
 - **⚡ Automatic route sorting** - Routes prioritized by specificity
 - **🌐 CORS & environment variables** - Full control over cross-origin and config
 
+## Requirements
+
+- **Node.js**: `^20.19.0 || >=22.12.0`
+- **Vite 8** in the hosted projects (revx 1.3.0 and later)
+
+revx runs every Vite route on **its own bundled Vite** (`vite@^8.4.3` since 1.3.0), while each project's `vite.config` and plugins (such as `@vitejs/plugin-react`) are loaded from the project itself. The hosted projects should therefore use the same Vite major version as revx. A mismatch causes errors like `Missing field moduleType` (Vite 8 plugins on Vite 6) or similar plugin incompatibilities.
+
+| revx | Bundled Vite | Node.js |
+|------|--------------|---------|
+| 1.3.x | 8.x (`^8.4.3`) | `^20.19.0 \|\| >=22.12.0` |
+| 1.2.x and earlier | 6.x | `>=18.0.0` |
+
+If your projects still use Vite 6, pin revx to `~1.2.1` and make sure Vite resolves to **6.4.6 or later**, which includes security fixes for the dev server.
+
 ## Installation
 
 ### Option 1: Install as dev dependency (Recommended)
